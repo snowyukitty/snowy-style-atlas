@@ -1,5 +1,47 @@
 # Handoff
 
+## Cloudflare Pages checkpoint, 2026-12-13
+
+The [public atlas](https://websites-style.pages.dev/) serves 13 studies and
+two standalone demos. The first production upload used `5112d37`. The
+[deployment instructions](../README.md#cloudflare-pages) cover the current
+build, preview, upload and rollback process.
+
+### What changed
+
+- `npm run build:pages` runs a static Next.js build and checks the export.
+  Only the browser assets in `out/` belong in a Pages upload. The normal
+  server build still uses `npm run build`.
+- Each preview owns its palette so the same colors appear in the gallery and
+  detail view. Narrow previews stack their content according to the available
+  card width. The paper theme stays readable with a dark system preference.
+- Below the desktop breakpoint, the toolbar scrolls with the page. The detail
+  view keeps its close button above the preview and reserves space for it.
+  The three metrics share a row on phones.
+
+### Regression checks
+
+The release passed lint, a standard build and a 53-file static export with
+the locked dependencies. Edge checks at 1440 × 1080 and 390 × 844 covered
+the following steps, including all 13 studies at both widths. The phone
+viewport used a dark system preference.
+
+1. At desktop and phone widths, search for **Quiet Ritual Diary**, toggle
+   compact and grid views, then reset. All 13 cards should return.
+2. Open each card. Compare the preview palette with the card, check the
+   difficulty label beside the close button, and switch between Recipe,
+   Sources and Prompt. Close the study after scrolling.
+3. Open the [seal index](https://websites-style.pages.dev/demos/seal-index/)
+   and [scroll-drawn path](https://websites-style.pages.dev/demos/scroll-draw-path/).
+   Unknown routes, the demo README and the favicon snippet should return 404.
+
+### Follow-up
+
+The October scroll-path demo still tracks overall page progress. Aligning
+the marker with individual chapters remains a separate design task. Safari,
+Firefox and assistive technology coverage remain open. The older port
+exclusion report below describes a past machine state.
+
 ## Documentation checkpoint, 2026-11-06
 
 - Objective: preserve reusable interface-design lessons in the atlas without

@@ -4,84 +4,76 @@
 [Seal index](https://websites-style.pages.dev/demos/seal-index/) ·
 [Scroll-drawn path](https://websites-style.pages.dev/demos/scroll-draw-path/)
 
-A Next.js atlas of website MVP patterns distilled from high-craft product sites,
-curated design galleries, and source-readable GitHub templates.
+Compare 13 website patterns, from a developer platform to a Japanese editorial
+index. Each study pairs a CSS preview with a page structure, a color palette,
+implementation notes and links to the sites that informed it.
 
-The project is intended as a practical starting point for future website builds:
-each entry includes reference links, visual tokens, section recipes,
-implementation notes, and a starter prompt.
+## Explore a pattern
 
-## Current Scope
+Search for **Quiet Ritual Diary** in the [atlas](https://websites-style.pages.dev/).
+Open the study and compare the numbered rows with the [working seal index](https://websites-style.pages.dev/demos/seal-index/).
+The **Recipe** tab explains how to build the index with ordinary links.
+**Sources** shows the references and **Prompt** gives you a starting brief to adapt.
 
-- 13 researched website patterns across SaaS, fintech, developer platforms,
-  marketplaces, product launches, galleries, and open-source templates.
-- Filterable atlas UI with category, tone, complexity, sorting, grid/compact views,
-  live CSS previews, and detail studies.
-- Research notes in `docs/research.md`, plus the October 2026 follow-up:
-  expressive Japanese and international site teardowns
-  (`docs/research-expressive-sites-2026-10.md`) and an advanced web effects
-  guide with a verified browser support table
-  (`docs/research-effects-2026-10.md`). The `*-agy.md` and `*-grok.md` files are
-  the raw delegate reports, kept as evidence and marked untrusted.
-- Two static effect demos in `public/demos/` (`seal-index`, `scroll-draw-path`),
-  served as plain files with no build step. See `public/demos/README.md`.
-- [Readable, compact interfaces](docs/readable-interface-lessons.md): practical
-  lessons on information density, modular structure, mobile task flow, accurate
-  states and verification, with a reusable cross-project improvement prompt.
-- Where to pick up next: `docs/handoff.md`.
+![Quiet Ritual Diary with numbered seals, page sections, implementation notes and color swatches](docs/quiet-ritual-diary.png)
+
+Use category, tone and complexity to narrow the grid. Switch to compact view
+to compare entries, or sort by title, complexity or score.
+
+## Research and examples
+
+- [Pattern research](docs/research.md) and [Japanese and international site studies](docs/research-expressive-sites-2026-10.md)
+- [Web effects and browser support](docs/research-effects-2026-10.md) and [two standalone HTML demos](public/demos/README.md)
+- [Readable, compact interfaces](docs/readable-interface-lessons.md) for information density, mobile flows and state design
+- [Project checkpoints and open work](docs/handoff.md)
 
 ## Development
 
+Use Node.js 22.13+ on the 22.x line or Node.js 24 LTS with npm. The first
+build needs network access for the fonts configured in `src/app/layout.tsx`.
+
 ```bash
+npm ci
 npm run dev
 ```
 
-The configured local URL is:
-
-```text
-http://localhost:9913
-```
-
-## Verification
-
-```bash
-npm run lint
-npm run build
-```
+Open [the local atlas](http://localhost:9913). Run `npm run lint` and
+`npm run build` to check the project. Use `npm start` to serve that build.
 
 ## Cloudflare Pages
 
-The production site uses Direct Upload. From a clean checkout with the
-production Pages account selected, build a fresh export in PowerShell:
+The [live site](https://websites-style.pages.dev/) uses Cloudflare Pages
+Direct Upload. The GitHub branch is `master`. The Pages production branch is
+`main`. A Git push does not deploy the site.
 
-```powershell
-npm ci
+From a clean checkout with dependencies installed, run the following commands
+in order. Continue only if each command succeeds.
+
+```bash
 npm run lint
-$env:ATLAS_STATIC_EXPORT = "1"
-try { npm run build } finally { Remove-Item Env:ATLAS_STATIC_EXPORT }
-```
-
-After a successful build, exclude the two documentation files from the export:
-
-```powershell
-Remove-Item -LiteralPath out/demos/README.md, out/favicon-head.html
+npm run build:pages
 wrangler pages dev out
 ```
 
-Check search, detail tabs and closing the dialog on desktop and mobile.
-Review the upload directory for static HTML, Next.js browser assets and route
-payloads, icons, the web manifest and the two demos only. Keep Functions,
-source maps and development files out of the deployment. To publish the
-reviewed export to the existing production project, run:
+The [Pages build](scripts/build-pages.mjs) sets `ATLAS_STATIC_EXPORT=1` only
+for the child build. It strips the demo README and favicon snippet from
+`out/`, checks the expected files and rejects unexpected paths or Functions.
+Review the contents before upload. Check both demos and use the search,
+detail tabs and close button at desktop and phone widths.
 
-```powershell
+Stop the preview. Confirm the active Wrangler account owns `websites-style`
+with `wrangler pages project list`. Publish the reviewed export with Wrangler 4.
+
+```bash
 wrangler pages deploy out --project-name websites-style --branch main
 ```
 
 Verify the live links above and confirm that an unknown path returns 404.
-Run a normal `npm run build` before using `npm start` again.
+To roll back, restore the previous successful production deployment in
+Cloudflare Pages and repeat those checks. Run a normal `npm run build`
+before using `npm start` again.
 
-## Adding A Pattern
+## Add a pattern
 
 Add a new object to `src/data/websiteStyles.ts` with:
 
