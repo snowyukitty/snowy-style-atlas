@@ -48,130 +48,132 @@ export function StyleDetail({ item, onClose }: LightboxProps) {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 20, opacity: 0 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative flex max-h-[92vh] w-full max-w-7xl flex-col overflow-hidden border-hard bg-[var(--color-paper-light)] shadow-[10px_10px_0_0_var(--color-ink)] xl:flex-row"
+          className="relative w-full max-w-7xl overflow-hidden border-hard bg-[var(--color-paper-light)] shadow-[10px_10px_0_0_var(--color-ink)]"
           onClick={(e) => e.stopPropagation()}
         >
           <button
             onClick={onClose}
-            className="absolute right-4 top-4 z-10 border-hard bg-[var(--color-paper)] p-2 shadow-[2px_2px_0_0_var(--color-ink)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+            className="absolute right-4 top-4 z-20 border-hard bg-[var(--color-paper)] p-2 shadow-[2px_2px_0_0_var(--color-ink)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
           </button>
 
-          <div className="flex min-h-0 flex-col border-b-2 border-[var(--color-ink)] xl:w-[58%] xl:border-b-0 xl:border-r-2">
-            <StylePreview item={item} compact />
+          <div className="max-h-[92dvh] overflow-y-auto overscroll-contain xl:flex xl:overflow-hidden">
+            <div className="border-b-2 border-[var(--color-ink)] xl:w-[58%] xl:overflow-y-auto xl:border-b-0 xl:border-r-2">
+              <StylePreview item={item} compact />
 
-            <div className="grid gap-0 border-t-2 border-[var(--color-ink)] sm:grid-cols-3">
-              {item.demo.metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="border-b-2 border-[var(--color-ink)] p-4 last:border-b-0 sm:border-b-0 sm:border-r-2 sm:last:border-r-0"
-                >
-                  <p className="font-mono text-[10px] font-bold uppercase text-[var(--color-ink-light)]">
-                    {metric.label}
-                  </p>
-                  <p className="font-mono text-2xl font-black">{metric.value}</p>
-                </div>
-              ))}
+              <div className="grid gap-0 border-t-2 border-[var(--color-ink)] sm:grid-cols-3">
+                {item.demo.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="border-b-2 border-[var(--color-ink)] p-4 last:border-b-0 sm:border-b-0 sm:border-r-2 sm:last:border-r-0"
+                  >
+                    <p className="font-mono text-[10px] font-bold uppercase text-[var(--color-ink-light)]">
+                      {metric.label}
+                    </p>
+                    <p className="font-mono text-2xl font-black">{metric.value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid gap-0 border-t-2 border-[var(--color-ink)] md:grid-cols-2">
+                <DetailList title="MVP sections" items={item.sections} />
+                <DetailList title="Design techniques" items={item.techniques} />
+              </div>
             </div>
 
-            <div className="grid gap-0 border-t-2 border-[var(--color-ink)] md:grid-cols-2">
-              <DetailList title="MVP sections" items={item.sections} />
-              <DetailList title="Design techniques" items={item.techniques} />
-            </div>
-          </div>
+            <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-7 xl:overflow-y-auto">
+              <div>
+                <p className="mb-2 font-mono text-xs font-bold uppercase text-[var(--color-ink-light)]">
+                  {item.id} / {item.category} / {item.complexity}
+                </p>
+                <h2 className="pr-12 font-serif text-4xl font-black leading-none">{item.title}</h2>
+                <p className="mt-4 text-sm leading-6 text-[var(--color-ink-light)]">{item.summary}</p>
+              </div>
 
-          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-5 sm:p-7">
-            <div>
-              <p className="mb-2 font-mono text-xs font-bold uppercase text-[var(--color-ink-light)]">
-                {item.id} / {item.category} / {item.complexity}
-              </p>
-              <h2 className="pr-12 font-serif text-4xl font-black leading-none">{item.title}</h2>
-              <p className="mt-4 text-sm leading-6 text-[var(--color-ink-light)]">{item.summary}</p>
-            </div>
+              <div className="my-6 grid gap-0 border-y-2 border-[var(--color-ink)] font-mono text-xs sm:grid-cols-2">
+                <Spec label="Tone" value={item.tone} />
+                <Spec label="Fit" value={item.fit} />
+                <Spec label="Layout" value={item.visual.layout} />
+                <Spec label="Motion" value={item.visual.motion} />
+              </div>
 
-            <div className="my-6 grid gap-0 border-y-2 border-[var(--color-ink)] font-mono text-xs sm:grid-cols-2">
-              <Spec label="Tone" value={item.tone} />
-              <Spec label="Fit" value={item.fit} />
-              <Spec label="Layout" value={item.visual.layout} />
-              <Spec label="Motion" value={item.visual.motion} />
-            </div>
+              <div className="mb-5 inline-flex border-hard bg-[var(--color-paper)]">
+                <TabButton active={tab === "recipe"} onClick={() => setTab("recipe")} label="Recipe" />
+                <TabButton active={tab === "sources"} onClick={() => setTab("sources")} label="Sources" />
+                <TabButton active={tab === "prompt"} onClick={() => setTab("prompt")} label="Prompt" last />
+              </div>
 
-            <div className="mb-5 inline-flex border-hard bg-[var(--color-paper)]">
-              <TabButton active={tab === "recipe"} onClick={() => setTab("recipe")} label="Recipe" />
-              <TabButton active={tab === "sources"} onClick={() => setTab("sources")} label="Sources" />
-              <TabButton active={tab === "prompt"} onClick={() => setTab("prompt")} label="Prompt" last />
-            </div>
-
-            {tab === "recipe" && (
-              <div className="grid gap-5">
-                <div>
-                  <h3 className="mb-3 flex items-center gap-2 border-b border-[var(--color-ink)] pb-2 font-mono text-xs font-black uppercase">
-                    <ListChecks className="h-4 w-4" />
-                    Build notes
-                  </h3>
-                  <ul className="grid gap-2 text-sm leading-6 text-[var(--color-ink-light)]">
-                    {item.buildNotes.map((note) => (
-                      <li key={note} className="border-l-4 border-[var(--color-accent)] pl-3">
-                        {note}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="mb-3 flex items-center gap-2 border-b border-[var(--color-ink)] pb-2 font-mono text-xs font-black uppercase">
-                    <Palette className="h-4 w-4" />
-                    Visual tokens
-                  </h3>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <Token label="Background" value={item.visual.background} />
-                    <Token label="Surface" value={item.visual.surface} />
-                    <Token label="Ink" value={item.visual.ink} />
-                    <Token label="Accent" value={item.visual.accent} />
-                    <Token label="Secondary" value={item.visual.secondary} />
-                    <Token label="Density" value={item.visual.density} />
+              {tab === "recipe" && (
+                <div className="grid gap-5">
+                  <div>
+                    <h3 className="mb-3 flex items-center gap-2 border-b border-[var(--color-ink)] pb-2 font-mono text-xs font-black uppercase">
+                      <ListChecks className="h-4 w-4" />
+                      Build notes
+                    </h3>
+                    <ul className="grid gap-2 text-sm leading-6 text-[var(--color-ink-light)]">
+                      {item.buildNotes.map((note) => (
+                        <li key={note} className="border-l-4 border-[var(--color-accent)] pl-3">
+                          {note}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="mb-3 flex items-center gap-2 border-b border-[var(--color-ink)] pb-2 font-mono text-xs font-black uppercase">
+                      <Palette className="h-4 w-4" />
+                      Visual tokens
+                    </h3>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Token label="Background" value={item.visual.background} />
+                      <Token label="Surface" value={item.visual.surface} />
+                      <Token label="Ink" value={item.visual.ink} />
+                      <Token label="Accent" value={item.visual.accent} />
+                      <Token label="Secondary" value={item.visual.secondary} />
+                      <Token label="Density" value={item.visual.density} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {tab === "sources" && (
-              <div className="grid gap-5">
-                <LinkGroup icon={<ExternalLink className="h-4 w-4" />} title="Reference sites" links={item.referenceLinks} />
-                {item.githubLinks.length > 0 && (
-                  <LinkGroup icon={<GitBranch className="h-4 w-4" />} title="GitHub and template sources" links={item.githubLinks} />
-                )}
+              {tab === "sources" && (
+                <div className="grid gap-5">
+                  <LinkGroup icon={<ExternalLink className="h-4 w-4" />} title="Reference sites" links={item.referenceLinks} />
+                  {item.githubLinks.length > 0 && (
+                    <LinkGroup icon={<GitBranch className="h-4 w-4" />} title="GitHub and template sources" links={item.githubLinks} />
+                  )}
+                  <div>
+                    <h3 className="mb-3 border-b border-[var(--color-ink)] pb-2 font-mono text-xs font-black uppercase">
+                      Research notes
+                    </h3>
+                    <ul className="grid gap-2 text-sm leading-6 text-[var(--color-ink-light)]">
+                      {item.sourceNotes.map((note) => (
+                        <li key={note}>{note}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {tab === "prompt" && (
                 <div>
-                  <h3 className="mb-3 border-b border-[var(--color-ink)] pb-2 font-mono text-xs font-black uppercase">
-                    Research notes
-                  </h3>
-                  <ul className="grid gap-2 text-sm leading-6 text-[var(--color-ink-light)]">
-                    {item.sourceNotes.map((note) => (
-                      <li key={note}>{note}</li>
-                    ))}
-                  </ul>
+                  <div className="mb-3 flex items-center justify-between border-b border-[var(--color-ink)] pb-2">
+                    <h3 className="font-mono text-xs font-black uppercase">Starter prompt</h3>
+                    <button
+                      onClick={handleCopyPrompt}
+                      className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase text-[var(--color-ink-light)] transition-colors hover:text-[var(--color-ink)]"
+                    >
+                      {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                      {copied ? "Copied" : "Copy"}
+                    </button>
+                  </div>
+                  <p className="border border-dashed border-[var(--color-ink-light)] bg-[var(--color-paper)] p-4 font-mono text-sm leading-7">
+                    {item.starterPrompt}
+                  </p>
                 </div>
-              </div>
-            )}
-
-            {tab === "prompt" && (
-              <div>
-                <div className="mb-3 flex items-center justify-between border-b border-[var(--color-ink)] pb-2">
-                  <h3 className="font-mono text-xs font-black uppercase">Starter prompt</h3>
-                  <button
-                    onClick={handleCopyPrompt}
-                    className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase text-[var(--color-ink-light)] transition-colors hover:text-[var(--color-ink)]"
-                  >
-                    {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                    {copied ? "Copied" : "Copy"}
-                  </button>
-                </div>
-                <p className="border border-dashed border-[var(--color-ink-light)] bg-[var(--color-paper)] p-4 font-mono text-sm leading-7">
-                  {item.starterPrompt}
-                </p>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </motion.div>
       </motion.div>

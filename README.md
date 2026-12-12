@@ -1,5 +1,9 @@
 # Website Style Atlas
 
+[Browse the live atlas](https://websites-style.pages.dev/) ·
+[Seal index](https://websites-style.pages.dev/demos/seal-index/) ·
+[Scroll-drawn path](https://websites-style.pages.dev/demos/scroll-draw-path/)
+
 A Next.js atlas of website MVP patterns distilled from high-craft product sites,
 curated design galleries, and source-readable GitHub templates.
 
@@ -44,6 +48,38 @@ http://localhost:9913
 npm run lint
 npm run build
 ```
+
+## Cloudflare Pages
+
+The production site uses Direct Upload. From a clean checkout with the
+production Pages account selected, build a fresh export in PowerShell:
+
+```powershell
+npm ci
+npm run lint
+$env:ATLAS_STATIC_EXPORT = "1"
+try { npm run build } finally { Remove-Item Env:ATLAS_STATIC_EXPORT }
+```
+
+After a successful build, exclude the two documentation files from the export:
+
+```powershell
+Remove-Item -LiteralPath out/demos/README.md, out/favicon-head.html
+wrangler pages dev out
+```
+
+Check search, detail tabs and closing the dialog on desktop and mobile.
+Review the upload directory for static HTML, Next.js browser assets and route
+payloads, icons, the web manifest and the two demos only. Keep Functions,
+source maps and development files out of the deployment. To publish the
+reviewed export to the existing production project, run:
+
+```powershell
+wrangler pages deploy out --project-name websites-style --branch main
+```
+
+Verify the live links above and confirm that an unknown path returns 404.
+Run a normal `npm run build` before using `npm start` again.
 
 ## Adding A Pattern
 
