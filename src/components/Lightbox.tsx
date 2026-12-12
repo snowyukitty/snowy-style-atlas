@@ -61,18 +61,18 @@ export function StyleDetail({ item, onClose }: LightboxProps) {
 
           <div className="max-h-[92dvh] overflow-y-auto overscroll-contain xl:flex xl:overflow-hidden">
             <div className="border-b-2 border-[var(--color-ink)] xl:w-[58%] xl:overflow-y-auto xl:border-b-0 xl:border-r-2">
-              <StylePreview item={item} compact />
+              <StylePreview item={item} compact inDialog />
 
-              <div className="grid gap-0 border-t-2 border-[var(--color-ink)] sm:grid-cols-3">
+              <div className="grid grid-cols-3 border-t-2 border-[var(--color-ink)]">
                 {item.demo.metrics.map((metric) => (
                   <div
                     key={metric.label}
-                    className="border-b-2 border-[var(--color-ink)] p-4 last:border-b-0 sm:border-b-0 sm:border-r-2 sm:last:border-r-0"
+                    className="border-r-2 border-[var(--color-ink)] px-2 py-4 last:border-r-0 sm:px-4"
                   >
                     <p className="font-mono text-[10px] font-bold uppercase text-[var(--color-ink-light)]">
                       {metric.label}
                     </p>
-                    <p className="font-mono text-2xl font-black">{metric.value}</p>
+                    <p className="font-mono text-base font-black sm:text-2xl">{metric.value}</p>
                   </div>
                 ))}
               </div>

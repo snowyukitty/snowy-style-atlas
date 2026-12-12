@@ -20,15 +20,9 @@
 }
 
 :root {
+  color-scheme: light;
   --background: #eef2ef;
   --foreground: #18211d;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #17201c;
-    --foreground: #f7f2e8;
-  }
 }
 
 body {

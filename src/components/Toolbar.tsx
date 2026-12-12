@@ -50,7 +50,7 @@ export function AtlasToolbar({
   activeFilters,
 }: ToolbarProps) {
   return (
-    <div className="sticky top-0 z-30 mb-8 w-full border-b-2 border-[var(--color-ink)] bg-[var(--color-paper)]/92 px-4 py-3 shadow-[0_4px_0_0_var(--color-ink)] backdrop-blur-md sm:px-8">
+    <div className="relative top-0 z-30 mb-8 w-full border-b-2 border-[var(--color-ink)] bg-[var(--color-paper)]/92 px-4 py-3 shadow-[0_4px_0_0_var(--color-ink)] backdrop-blur-md sm:px-8 lg:sticky">
       <div className="mx-auto flex max-w-7xl flex-col gap-3">
         <div className="flex items-center justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3">

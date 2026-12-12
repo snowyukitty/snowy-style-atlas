@@ -11,19 +11,10 @@ interface WebsiteStyleCardProps {
 }
 
 export function WebsiteStyleCard({ item, compact = false, onOpen }: WebsiteStyleCardProps) {
-  const tokenStyle = {
-    "--demo-bg": item.visual.background,
-    "--demo-surface": item.visual.surface,
-    "--demo-ink": item.visual.ink,
-    "--demo-accent": item.visual.accent,
-    "--demo-secondary": item.visual.secondary,
-  } as CSSProperties;
-
   return (
     <button
       type="button"
       onClick={onOpen}
-      style={tokenStyle}
       className={`group relative grid w-full cursor-pointer border-hard bg-[var(--color-paper-light)] text-left shadow-[4px_4px_0_0_var(--color-ink)] transition-all duration-200 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0_0_var(--color-ink)] ${
         compact ? "lg:grid-cols-[360px_1fr]" : ""
       }`}
@@ -86,19 +77,29 @@ export function WebsiteStyleCard({ item, compact = false, onOpen }: WebsiteStyle
 export function StylePreview({
   item,
   compact = false,
+  inDialog = false,
 }: {
   item: WebsiteStyle;
   compact?: boolean;
+  inDialog?: boolean;
 }) {
   const previewClass = compact ? "min-h-[260px]" : "min-h-[300px]";
+  const tokenStyle = {
+    "--demo-bg": item.visual.background,
+    "--demo-surface": item.visual.surface,
+    "--demo-ink": item.visual.ink,
+    "--demo-accent": item.visual.accent,
+    "--demo-secondary": item.visual.secondary,
+  } as CSSProperties;
 
   return (
     <div
-      className={`relative overflow-hidden bg-[var(--demo-bg)] p-4 text-[var(--demo-ink)] ${previewClass}`}
+      style={tokenStyle}
+      className={`@container relative overflow-hidden bg-[var(--demo-bg)] p-4 text-[var(--demo-ink)] ${previewClass}`}
     >
       <div className="absolute inset-0 opacity-[0.08] atlas-grid" />
       <div className="relative z-10 flex h-full flex-col gap-4">
-        <div className="flex items-center justify-between border-b border-[var(--demo-ink)]/20 pb-3 font-mono text-[10px] font-bold uppercase">
+        <div className={`flex items-center justify-between gap-2 border-b border-[var(--demo-ink)]/20 pb-3 font-mono text-[10px] font-bold uppercase ${inDialog ? "max-xl:pr-14" : ""}`}>
           <span className="inline-flex items-center gap-2">
             <Sparkles className="h-3.5 w-3.5 text-[var(--demo-accent)]" />
             {item.demo.kicker}
@@ -118,7 +119,7 @@ function PreviewBody({ item }: { item: WebsiteStyle }) {
       <div className="flex flex-1 flex-col justify-between gap-4">
         <div>
           <p className="mb-2 max-w-xs text-2xl font-black leading-none">{item.demo.headline}</p>
-          <div className="grid gap-2 rounded-full border border-[var(--demo-ink)]/20 bg-[var(--demo-surface)] p-2 text-[var(--demo-bg)] shadow-xl sm:grid-cols-3">
+          <div className="grid gap-2 rounded-full border border-[var(--demo-ink)]/20 bg-[var(--demo-surface)] p-2 shadow-xl sm:grid-cols-3">
             {item.demo.modules.slice(0, 3).map((module) => (
               <div key={module} className="rounded-full bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase text-[#222]">
                 {module}
@@ -128,7 +129,7 @@ function PreviewBody({ item }: { item: WebsiteStyle }) {
         </div>
         <div className="grid grid-cols-3 gap-2">
           {["City", "Stay", "Host"].map((label) => (
-            <div key={label} className="aspect-[4/3] rounded-md bg-[var(--demo-surface)]/90 p-2 text-[10px] text-[var(--demo-bg)]">
+            <div key={label} className="aspect-[4/3] rounded-md bg-[var(--demo-surface)]/90 p-2 text-[10px]">
               <div className="mb-2 h-10 rounded bg-[var(--demo-accent)]/70" />
               <span className="font-mono font-bold">{label}</span>
             </div>
@@ -211,7 +212,7 @@ function PreviewBody({ item }: { item: WebsiteStyle }) {
         {item.demo.modules.slice(0, 6).map((module, index) => (
           <div
             key={module}
-            className={`${index === 0 ? "col-span-2 row-span-2" : ""} border border-[var(--demo-ink)]/20 bg-[var(--demo-surface)] p-2 text-[var(--demo-bg)]`}
+            className={`${index === 0 ? "col-span-2 row-span-2" : ""} border border-[var(--demo-ink)]/20 bg-[var(--demo-surface)] p-2`}
           >
             <div className="mb-2 h-10 bg-[var(--demo-accent)]/80" />
             <p className="font-mono text-[10px] font-bold uppercase">{module}</p>
@@ -222,7 +223,7 @@ function PreviewBody({ item }: { item: WebsiteStyle }) {
   }
 
   return (
-    <div className="grid flex-1 gap-4 md:grid-cols-[1.05fr_0.95fr]">
+    <div className="grid flex-1 gap-4 @lg:grid-cols-[1.05fr_0.95fr]">
       <div className="flex flex-col justify-between gap-4">
         <div>
           <p className="mb-3 max-w-sm font-serif text-3xl font-black leading-none">
@@ -240,7 +241,7 @@ function PreviewBody({ item }: { item: WebsiteStyle }) {
         </div>
       </div>
       <div className="grid gap-2">
-        <div className="border border-[var(--demo-ink)]/20 bg-[var(--demo-surface)] p-3 text-[var(--demo-bg)]">
+        <div className="border border-[var(--demo-ink)]/20 bg-[var(--demo-surface)] p-3">
           <div className="mb-3 flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-[var(--demo-accent)]" />
             <span className="h-2 w-2 rounded-full bg-[var(--demo-secondary)]" />
@@ -248,17 +249,20 @@ function PreviewBody({ item }: { item: WebsiteStyle }) {
           </div>
           <div className="space-y-2">
             {item.demo.modules.slice(0, 4).map((module) => (
-              <div key={module} className="flex items-center justify-between border-b border-[var(--demo-bg)]/15 pb-2 font-mono text-[10px]">
+              <div key={module} className="flex items-center justify-between border-b border-[var(--demo-ink)]/15 pb-2 font-mono text-[10px]">
                 <span>{module}</span>
-                <span className="text-[var(--demo-accent)]">active</span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="size-1.5 rounded-full bg-[var(--demo-accent)]" />
+                  active
+                </span>
               </div>
             ))}
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {item.demo.metrics.map((metric) => (
-            <div key={metric.label} className="bg-[var(--demo-surface)] p-2 text-[var(--demo-bg)]">
-              <p className="font-mono text-[10px] uppercase opacity-60">{metric.label}</p>
+            <div key={metric.label} className="bg-[var(--demo-surface)] p-2">
+              <p className="font-mono text-[10px] uppercase opacity-80">{metric.label}</p>
               <p className="font-mono text-sm font-black">{metric.value}</p>
             </div>
           ))}
